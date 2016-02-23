@@ -43,7 +43,7 @@
 
 * Questions about the topic or our lab:
 
-1.自己電腦的GPU或其他硬件有時會更新"驅動軟體"，這些驅動軟體在系統中的地位為何？OS kernal如何與這些驅動軟體interact?
+ 1.自己電腦的GPU或其他硬件有時會更新"驅動軟體"，這些驅動軟體在系統中的地位為何？OS kernal如何與這些驅動軟體interact?
 
 * Reference:
 
