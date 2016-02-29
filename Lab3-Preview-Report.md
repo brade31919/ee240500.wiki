@@ -6,4 +6,20 @@
 ## Cross-compiler tool chains
 * introduction
 
- 一個程是從寫出來到能執行需要從一般我們所寫的語言(C,c++,python等等)轉換為assembly language，接著再由assembler轉換成machine code(CPU可直接執行的instruction)，然而現實生活中存在許多不同的CPU架構，例如X86(intel), ARM, MIPS...對應不同的CPU，compiler compile出來的東西也必須對應到執行時所使用的CPU才能讓程式順利執行。因此，cross compiler的概念是可以在目前的平台上compile出其他平台上可執行的code，例如本次實驗中會用到的:我們會在電腦上(X86 platform)compile出在板子上可執行的code(ARM platform)，對一些沒有OS的裝置(例如microcontroller)非常重要。
+ 一個程是從寫出來到能執行需要從一般我們所寫的語言(C,c++,python等等)轉換為assembly language，接著再由assembler轉換成machine code(CPU可直接執行的instruction)，然而現實生活中存在許多不同的CPU架構，例如X86(intel), ARM, MIPS...對應不同的CPU，compiler compile出來的東西也必須對應到執行時所使用的CPU才能讓程式順利執行。因此，cross compilation的概念是可以在目前的平台上compile出其他平台上可執行的code，例如本次實驗中會用到的:我們會在電腦上(X86 platform)compile出在板子上可執行的code(ARM platform)，對一些沒有OS的裝置(例如microcontroller)非常重要，透過cross-compiler tool chain我們可以更方便的完成這項任務。
+
+* Related parts of our lab
+
+ 由於本實驗所使用的嵌入式板子的CPU為ARM的架構，並不能使用我們在前幾次lab用gcc所compile出來的檔案(適用於X86)，因此我們需要ARM的cross-compile tool chain(本身作業於X86架構但compile出作業於ARM架構的code)。
+
+* Questions about the topic or our lab:
+
+ 1.雖然目前為只好像都是用intel CPU得筆電(X86架構)，可是我們在使用windows上的許多軟體時好像並不需要注意自己電腦的CPU屬於哪個架構，這樣如果筆電是使用別的CPU這些程式也會需要不同版本嗎?
+
+* Reference:
+
+ 1.老師講義
+
+ 2.計算機結構課本(Computer Organization And Design. David A. Patterson,John L. Hennessy著)
+
+ 3.https://en.wikipedia.org/wiki/Cross_compiler
