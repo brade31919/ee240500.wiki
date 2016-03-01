@@ -27,3 +27,5 @@
 ## CMake
 
 * introduction
+
+ CMake為open-source, cross-platform的建構系統，本身由C++寫成，Cmake的功能與Unix系列系統的make類似，然而cmake並不會直接建構出最終軟體，而是依照compiler與platform產生標準建構檔，由於支援許多不同平台因此對於跨平台的開發非常重要，
