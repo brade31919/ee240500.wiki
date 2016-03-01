@@ -35,6 +35,7 @@
  此次實驗需要安裝opencv在板子上，因此需要cmake執行auto cross-compile，按照實驗步驟下載opencv、解壓縮並用指定的cmake檔案取代原本的之後就可以開始設定cross-compile，在$PRJROOT/opencv/opencv-2.4.11/下建立build資料夾再執行cmake -DCMAKE_INSTALL_PREFIX=$PRJROOT/rootfs/usr/local -DCMAKE_TOOLCHAIN_FILE=../platforms/linux/arm-gnueabi.toolchain.cmake -DENABLE_NEON=ON ../，執行成功後就可以開始進行後續的make、test階段。
 
 * Questions about the topic or our lab:
+
  1.雖然大概有點理解了旦還是不太懂cmake與之前裝一些library時用的make真正差在哪
 
 * Reference:
