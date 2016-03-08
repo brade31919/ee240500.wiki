@@ -10,11 +10,11 @@
 
  此次實驗將會把host端當成NFS server而板子為client，安裝有NFS功能的kernel於板子上後便可將host端file system的某部分做為板子的root file system。
 
- *Questions about the topic or our lab
+ * Questions about the topic or our lab
 
  雖然network file system可以當作local directory般使用但當網路出狀況實執行中的指令或程式要如何應對?
 
- *Reference
+ * Reference
  
  1.https://en.wikipedia.org/wiki/Network_File_System
 
