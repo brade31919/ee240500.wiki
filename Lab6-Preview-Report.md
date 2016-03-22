@@ -16,10 +16,25 @@
 
  * OpenWRT:
 
+   以Buildroot為基礎，OpenWRT提供一個可添加software package的fully writable filesystem。這使使用者可以自由的選擇應用程式和配置，而不必受裝置提供商的限制，並且可以使用一些適合某方面應用的軟體包來客製你的裝置。對於開發者來說，OpenWrt是一個框架，開發者不必麻煩的構建整個韌體就能得到想要的應用程式；對於使用者來說，這意味著完全客製的能力。常用在建置router的embedded system。
+
+ * Yocto Project:
+
+    為一Linux Foundation發起的自由軟體專案計劃，其目的為製作一套tools、processes以創造出可以提供嵌入式linux發行版的軟體工具，以改善軟體發展流程。Yocto Project的優點如下：具有高質量的構建係統，平等地支援所有主流的嵌入式架構(ARM、Power PC、MIPS、x86(32＆64位))，緊密跟蹤許多上游開源項目的最新發布版本，具有統一的Linux BSP格式和應用程序開發套件，還可輕鬆地實現從原型切換到商用嵌入式Linux產品。其core component有：Bitbike, Openembedded-core, Poky。
+
+    Bitbike為一build engine，內容包含建置各種packages以及filesystem所需的download、configure、build程序。
+
+    Openembedded-core為一改良自buildroot的系統，提供了所有building所必需的recipes、clasees和相關功能。
+
+    Poky是Yocto Project的一個参考構建系統。它包含BitBake、OpenEmbedded-Core、BSP以及整合到構建過程中的其他任何程序包或layers，支援cross compilation為其重要特色之一，符合Yocto的核心理念。
+
+   
+
    
 
 
 * Reference:
+
  1.http://www.linfo.org/root_filesystem.html
 
  2.http://elinux.org/images/9/9e/Buildroot2.pdf
