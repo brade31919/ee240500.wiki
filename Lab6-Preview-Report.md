@@ -28,10 +28,13 @@
 
     Poky是Yocto Project的一個参考構建系統。它包含BitBake、OpenEmbedded-Core、BSP以及整合到構建過程中的其他任何程序包或layers，支援cross compilation為其重要特色之一，符合Yocto的核心理念。
 
-   
+* Related parts of our lab
 
-   
+ 本次實驗將會藉由 Yocto 來協助我們建立一個由使用者自訂且適合在所使用板子Nitrogen6X上運作的 root file system。
 
+* Questions about the topic or our lab
+ 
+ 在撰寫預報時查詢build tool機乎沒看到linux以外作業系統的build tool，想知道其中原因。
 
 * Reference:
 
@@ -41,7 +44,9 @@
 
  3.https://buildroot.org/
 
- 4.
+ 4.http://www.autooo.net/utf8-classid105-id112415.html
+
+ 5.http://www1.ee.nthu.edu.tw/ee240500/notes/lab6/doc/yocto-slides.pdf
 
  
    
