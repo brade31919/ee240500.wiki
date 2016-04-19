@@ -3,7 +3,7 @@
 * System emulator (e.g., QEMU)
 
 ### Source code debugger
-* introduction
+* **introduction**
 
  A debugger or debugging tool is a computer program that is used to test and debug other programs. The code to be examined might alternatively be running on an instruction set simulator (ISS),allowing the debugger to halt when specific conditions are encountered. The drawbacks is that the process will be slower than executing the code directly. That's the trade off must be paid!
 
@@ -14,20 +14,20 @@ In order to support source-level debugging, the program must be compiled with th
   
  Alternatively, if it is a low-level debugger or a machine-language debugger it shows the line in the machine code (program counter, registers etc.
 
-* Related parts of our lab
+* **Related parts of our lab**
 
  In this lab, we will use GDB (GNU debugger) as our source code debugger. It is a portable debugger that runs on many Unix-like systems and works for many programming languages, including Ada, C, C++, Objective-C, Free Pascal, Fortran, Java... GDB target processors (as of 2003) include: ARM, AVR, System/370, System 390, X86 and its 64-bit extension X86-64, Motorola 68000, MIPS... GDB does not contain its own GUI.
 
-* Questions about the topic or our lab
+* **Questions about the topic or our lab**
 
  No question about this topic, currently!
 
 ### System emulator (e.g., QEMU)
-* introduction
+* **introduction**
 
  A system emulator is a software emulating (imitate) another system (different operating system, CPUs) or device(cellphones, printers...). An emulator is useful in embedded system development since it allows us to test the environment of the device on the host with different CPU architecture or operating system.
 
-* Related parts of our lab
+* **Related parts of our lab**
  
  In this lab, we will use QEMU as our system emulator. Here are the details about QENU:
 
@@ -47,7 +47,7 @@ Here QEMU deals with the setting up and migration of KVM images. It is still inv
  * Xen Hosting
 QEMU is involved only in the emulation of hardware; the execution of the guest is done within Xen and is totally hidden from QEMU.
  
-* Questions about the topic or our lab
+* **Questions about the topic or our lab**
 
  No question about this topic, currently!
 
