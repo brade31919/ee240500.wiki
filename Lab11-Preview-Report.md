@@ -60,4 +60,9 @@
 * **Related to our lab**
   
   Since the XBee RF modules supports AT command mode, we can use AT commands to configure the XBee module. Thus, in this lab, we will try to use AT commands through kermit terminal to configure the XBee chips.
+
+* **Question for the topics or our lab**
+
+ No question about this topic now!
+
   
