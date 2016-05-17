@@ -14,7 +14,7 @@
   ZigBee protocol features include:
 
   * Support for multiple network topologies such as point-to-point,
-  * point-to-multipoint and mesh networks
+  * point-to-multipoint and mesh networks![](http://www.digi.com/technology/rf-articles/images/mesh_network_diagram.gif)
   * Low duty cycle – provides long battery life
   * Low latency
   * Direct Sequence Spread Spectrum (DSSS)
