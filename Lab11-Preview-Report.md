@@ -37,5 +37,27 @@
 * **Question for the topics or our lab**
 
  No question about this topic now!
+
+### AT commands
+* **introduction**
+
+  AT commands are instructions used to control a modem. AT is the abbreviation of ATtention. Every command line starts with "AT" or "at".
+
+  These commands came from Hayes command set. Hayes command set is a specific command language originally developed by Dennis Hayes for the Hayes Smartmodem 300 baud modem in 1981.
+
+  Here are some of the tasks that can be done using AT commands with a GSM/GPRS modem or mobile phone:
+
+  * Get basic information about the mobile phone or GSM/GPRS modem. For example, name of manufacturer (AT+CGMI), model number (AT+CGMM), IMEI number (International Mobile Equipment Identity) (AT+CGSN) and software version (AT+CGMR).
+
+  * Get basic information about the subscriber. For example, MSISDN (AT+CNUM) and IMSI number (International Mobile Subscriber Identity) (AT+CIMI).
+ 
+  * Get the current status of the mobile phone or GSM/GPRS modem. For example, mobile phone activity status (AT+CPAS), mobile network registration status (AT+CREG), radio signal strength (AT+CSQ), battery charge level and battery charging status (AT+CBC).
+
+  * Establish a data connection or voice connection to a remote modem.
+
+  * Send and receive fax.
+
+* **Related to our lab**
   
+  Since the XBee RF modules supports AT command mode, we can use AT commands to configure the XBee module. Thus, in this lab, we will try to use AT commands through kermit terminal to configure the XBee chips.
   
