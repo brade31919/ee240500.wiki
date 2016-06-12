@@ -26,5 +26,12 @@
  4. OpenSFM (https://github.com/mapillary/OpenSfM)
  5. Qt for compiling code to run on Nitrogen6X
 
+## **How To Implement**
+
+ * **Boe-Bot室內探測部分:**
+
+  1. 利用超聲波測距儀測量前方、左方、右方的距離，並以自己車身長為單位(約20cm)若距離大於20cm代表可以前進
+     
+
 
 
