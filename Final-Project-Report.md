@@ -1,0 +1,30 @@
+# **室內探測機**
+
+ 利用NitrogenX、Boe-Bot與WebCam希望可以做出會在室內自己規劃路徑、避開障礙物並且可以透過sensor的資訊重見探測過的場景、障礙物的位置等等，Webcam則是希望可以與Boe-Bot結合，在路徑上每隔一段距離拍一張照片，透過SFM(stucture from motion)的方法重建室內的3D空間資訊。
+
+## **Basic Concept**
+
+ 後來得知WebCam無法架到車上，因此分為兩個part進行：
+ 1. 利用Boe-Bot作為探測器本體搭載超聲波測距儀以及XBee，超聲波會量測前方、右方、左方的距離進行路徑判斷，並將選擇結果透過XBee傳回Nitrogen6X在板子上即時畫出目前走過的路徑情況(幾乎real time)。
+
+ 2. 利用Webcam每隔一秒擷取一張frame，並存成圖片檔在Nitrogen6X上，完成動作後再將板子上所存的圖片傳回Host端由Host端利用OpenSFM進行3D reconstuction，並將重建結果呈現於網路上。不使用板子執行這步是因為運算效能不足且許多library裝不上去，因此板子在此只作為蒐集資料的角色。
+
+## **Hardware Requirement**
+
+ 1. Boe-Bot 
+
+ ![](https://github.com/brade31919/ee240500/blob/master/725-32900a-L.jpg)
+ 2. Nitrogen6X
+ 3. XBee
+ 4. Webcam
+
+## **Software Requirement**
+
+ 1. Opencv on Nitrogen6X
+ 2. Propeller C on Boe-Bot
+ 3. Python
+ 4. OpenSFM (https://github.com/mapillary/OpenSfM)
+ 5. Qt for compiling code to run on Nitrogen6X
+
+
+
