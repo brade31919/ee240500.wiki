@@ -31,7 +31,52 @@
  * **Boe-Bot室內探測部分:**
 
   1. 利用超聲波測距儀測量前方、左方、右方的距離，並以自己車身長為單位(約20cm)若距離大於20cm代表可以前進
-     
 
+    ```
+    servo_angle(PIN_SERVO_MID, 100);                
+    pause(ping_pause*2.5);                                  
+    dist0 = ping_cm(17);
+       
+    servo_angle(PIN_SERVO_MID, 1000);
+    pause(ping_pause);
+    dist90 = ping_cm(17);
+    
+    servo_angle(PIN_SERVO_MID, 1900);
+    pause(ping_pause);
+    dist180 = ping_cm(17);
+    ```
+         
+  2. 根據所測得的距離決定是否可以移動，移動規則在我的設計下是第一圈會靠右側牆壁走，接著則是靠著之前走過的路徑走(一樣是靠右側)，逐漸往內圈縮小，最後可以把所有可以走的地方都走一遍，而對於不能走的部分則會記下其為障礙物，move為決定下一步要怎走，s為直走、r為右轉、l為左轉、o為迴轉：
 
+    ```
+    char Drive(int right, int front, int left)
+{
+  const int limit =20;
+  char move;
+  if(right<limit)
+  {
+    if(front>limit)
+    {
+      Straight();
+      move = 's';
+    }      
+    else if(front<limit && left< limit)
+    {
+      Turn_over();
+      move = 'o';
+    }      
+    else if(left>limit && front<limit)
+    {
+      Turn_left();
+      move = 'l';
+    }
+  }   
+  else
+  {
+    Turn_right();
+    move = 'r';
+  }   
+}
+```
+  3. 決定好下一步該怎麼走後則準備透過XBee將資訊傳回板子，並在板子上畫出目前車子四周狀況：
 
