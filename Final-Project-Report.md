@@ -78,5 +78,42 @@
   }   
 }
 ```
-  3. 決定好下一步該怎麼走後則準備透過XBee將資訊傳回板子，並在板子上畫出目前車子四周狀況：
+  3. 決定好下一步該怎麼走後則準備透過XBee將資訊傳回板子，並在板子上畫出目前車子四周狀況，每次執行一次判斷並進行一次動作就會回傳5個signal分別代表目前satate(面朝上、下、左或右)、move(根據周圍情況所決定的動作:前進、左轉...)、左方是否有障礙、前方是否有障礙與右方是否有障礙：
+
+     ```
+    fdserial_txChar(xbee,package[0]);
+    fdserial_txFlush(xbee);
+    fdserial_txChar(xbee,package[1]);
+    fdserial_txFlush(xbee);
+    fdserial_txChar(xbee, lbm[0]);
+    fdserial_txFlush(xbee);
+    fdserial_txChar(xbee,fbm[0]);
+    fdserial_txFlush(xbee);
+    fdserial_txChar(xbee,rbm[0]);
+    fdserial_txFlush(xbee);
+```
+  4. 板子端透過XBee將收到的資訊整理成即時狀況透過terminal顯示出來(source code為XBee.c)，原本如果板子可以執行python的繪圖library的話打算將matrix畫成立體呈現，但後來因為板子無法執行python繪圖library因此demo時沒做這部分(source code為plotmap.py):
+
+     繪製出地圖:
+
+   ![](https://github.com/brade31919/ee240500/blob/master/figure_1.png)
+
+  5. 車子在室內走到無路可走後自己會停下來，完成探測。
+
+ * **Webcam 3D reconstruction部分**
+
+
+## **How To Run**
+
+ * **Boe-Bot室內探測部分:**
+
+   1. ``` sudo simpleide```開啟simpleide並選擇對應的project:Propeller-Boe-Bot-Receiver.side
+
+   2. 將project program至Boe-Bot的EEPROM中，完成後拔除USB傳輸線並先關閉電源
+
+   3. 將XBee.c cross compile為XBee_arm並移至Nitrogen6X上，接著```./Xbee_arm```就會看到receiving data，此時若車子還沒動作，板子並不會做任何繪製動作，這麼作比較方便，等於車子發出命令板子才會開始收訊號。
+
+   4. 將車子擺至欲探勘的環境中，打開電源，車子就會自己開始探測，板子也會開始對應接收data開始繪製地圖。
+
+   5. 實際執行影片: https://youtu.be/Z_m1MYozRb4
 
