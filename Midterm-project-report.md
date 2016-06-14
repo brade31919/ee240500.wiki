@@ -181,4 +181,8 @@ int flash(float x,float the){
 
  3. 有時間的話應該要嘗試看看偵測車子即將要碰到的障礙物等等的，並且將偵測結果繪製在另一張圖上，這樣能更貼近期末的prototype。
 
+## **Code**
+
+ code的部分全部附在ee240500的code頁面的Midterm_Project中
+
  
