@@ -26,7 +26,8 @@
     ![](https://github.com/brade31919/ee240500/blob/master/maze2.png)
 
     javascript偵測邊緣演算法：
-
+    
+    加上旋轉角度後有相當多參數得計算
     ```
        function canMove2(new_x,new_y){
         var p1x;
@@ -88,10 +89,96 @@
 
     }
 ```
+    
+    偵測3軸加速器資料並決定指令的c code:
+    ```
+    int leftrotate(float push,float x,float y,float z,float the){
+    if(y>1000 && the>5 && the<20)
+    {
+        return 1;
+    }
+    else if(y>1000 && the>=20 && the<30)
+    {
+        return 2;
+    }
+    else if(y>1000 && the>=30 && the<40)
+    {
+        return 3;
+    }
+    else if(y>1000 && the>=40)
+    {
+        return 4;
+    }
+
+
+    else    return 0;
+}
+int rightrotate(float push,float x,float y,float z,float the){
+    if(y<-1000 && the>5 && the<20)
+    {
+        return 1;
+    }
+    else if(y<-1000 && the>=20 && the<30)
+    {
+        return 2;
+    }
+    else if(y<-1000 && the>=30 && the<40)
+    {
+        return 3;
+    }
+    else if(y<-1000 && the>=40)
+    {
+        return 4;
+    }
+
+    else    return 0;
+}
+double speedestimate(float push,float x,float y,float z,float the,double v){
+    //double v;
+    double ratio=0.1;
+    if(x<-3000 && the >=40){
+        v=0;
+    }
+    else
+    {
+        if(push>0.5 && push<1){
+            v=v+ratio;
+        }
+        else if(push<0.5 && push>0){
+            v=v-ratio;
+        }
+        else v=v;
+    }
+    return v;
+}
+int flash(float x,float the){
+    if(x>3000 && the>=40){
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+```
 
 
 
  3. 板子上有已經寫好的c code會不斷接收三軸加速器的資料，並且不斷寫入txt檔中，而javascript則會讀取此檔案以產生對應的反應，由於讀檔、寫檔或網路傳書都會造成延遲、不同步，因此這部分操控上延遲相當嚴重。
 
-## **How to implement**
+## **Demo Video**
+
+  由於當天才錄的因此只有大概怎麼玩，解說較不詳盡，閃現功能最後才有做出來，前面應該是因為牆太後判定無法穿越：
+
+  
+
+
+## **Discussion**
+
+ 1. 3軸加速器的延遲還是很難解決
+
+ 2. 對網頁語言其實還是沒有很了解也因此美工這些並沒有做得很好(雖然不是重點)
+
+ 3. 有時間的話應該要嘗試看看偵測車子即將要碰到的障礙物等等的，並且將偵測結果繪製在另一張圖上，這樣能更貼近期末的prototype。
+
  
