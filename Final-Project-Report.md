@@ -102,6 +102,44 @@
 
  * **Webcam 3D reconstruction部分**
 
+  1. 利用lab12中2.2的part所使用的code，透過Qt的opencv project將webcam所擷取的video frame存成jpg檔存在Nitrogen6X的儲存空間中，這邊因為整個Qt project相當龐大因此只簡單貼出將frame存出來的部分，整個project的code會附在code的部分：
+
+    ```
+    QImage ImageCapture::imageConvert(cv::Mat &matImage) {
+
+    // Convert incoming openCV frame to Qt's image format in order to display.
+    QImage qImage(
+        (uchar*)matImage.data,
+        matImage.cols,
+        matImage.rows,
+        matImage.step,
+        QImage::Format_RGB888
+        );
+    clock_t t;
+    t=clock();
+    char buf[40];
+    sprintf(buf,"image_%d.JPG",(int)t);
+    //string out=string(buf);
+
+    qImage.save(buf,"JPEG");
+
+
+    return qImage.rgbSwapped().mirrored(true, false);
+}
+    ```
+
+  2. 將Nitrogen6X上的圖片資料傳回host端OpenSFM的指定位置，OpenSfM/data/下，過程可以用scp或是直接從mnt/rfs/下找(因為NFS root)，如果板子不是用NFS root則不能這麼做:
+
+  3. ```cd ~/OpenSfM/```並且```bin/run_all data/DATASET_NAME```即可利用frame開始進行，這部分可能會花不少時間，相片越多時間幾乎是指數成長，這與相片越多bundle adjustment越困難有關。
+
+  4. 重建完畢後就可以```python -m SimpleHTTPServer```開啟local server，由於OpenSfM本身沒提供GUI因此呈現重建結果是繪製在網頁上，開啟瀏覽器到網址```http://localhost:8000/viewer/reconstruction.html#file=/data/DATASET_NAME/reconstruction.meshed.json.```上就可以看到data/DATASET_NAME中相片所對應的結果，這部分很可惜沒辦法與車子做結合(時間不夠且也沒想到如何將webCam裝在車上用Xbee傳資料)，因此是分開完成，不過結果也證明如果能與車子結合後面所有取frame、重建的部分是沒問題的：
+
+   重建結果：![](https://github.com/brade31919/ee240500/blob/master/Screenshot3.png) 
+
+   路徑上video frame:
+
+   ![](https://github.com/brade31919/ee240500/blob/master/image_1020520.JPG)
+   ![](https://github.com/brade31919/ee240500/blob/master/image_3994261.JPG)
 
 ## **How To Run**
 
@@ -117,3 +155,24 @@
 
    5. 實際執行影片: https://youtu.be/Z_m1MYozRb4
 
+ * **Webcam 3D reconstruction部分:**
+
+   1. 在host端啟動qt```~/Qt5.5.1/Tools/QtCreator/bin/qtcreator.sh```
+
+   2. 開啟open qt_opencv_2015.pro project，設定kit configuration to 'ARM Debug'並確認webcam裝在板子上且為/dev/video0/，確認完畢就可以run，開始用webcam掃視欲重建的目標物(只要webcam有改變位置就可以，因為SFM是奠基在moving得重建方法)。
+
+   3. 取得夠多frame後直接停止程式，到Host端的~/Final_project中執行```python 3D.py```此script會幫忙將移動相片資料、建資料夾等動作一次做完。
+
+   4. ```cd ~/OpenSfM/```  ```bin/run_all data/DATASET_NAME```開始重建程序
+
+   5. ```python -m SimpleHTTPServer```開啟local server並到```http://localhost:8000/viewer/reconstruction.html#file=/data/DATASET_NAME/reconstruction.meshed.json.```觀看結果。
+
+   6. 實際前半部操作影片(有點遠):https://www.youtube.com/watch?v=-zUvUJfC-ts
+
+## **Discussion**
+
+   1. 這次Final Project除了webcam無法與車子結合的地方外還有許多小地方可以檢討，首先因為時間緊迫因此並未嘗試servo encoder讓車子走的距離、轉的角度更精確。
+
+   2. 小空間沒有嘗試更複雜的路徑，也許復雜的空間判斷條件會有問題。
+
+   3. XBee在回傳狀態時其實有機率掉bit，而這部分沒有用更好的方法檢查(例如特定時間內沒收滿資料則回傳特定命令要求車子端重傳等等的)
