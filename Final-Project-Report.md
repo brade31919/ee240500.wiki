@@ -176,3 +176,11 @@
    2. 小空間沒有嘗試更複雜的路徑，也許復雜的空間判斷條件會有問題。
 
    3. XBee在回傳狀態時其實有機率掉bit，而這部分沒有用更好的方法檢查(例如特定時間內沒收滿資料則回傳特定命令要求車子端重傳等等的)
+
+## **Reference**
+
+   OpenSfM:https://github.com/mapillary/OpenSfM
+
+## **Code**
+
+   code的部分全部附在ee240500的code頁面的Final Project中
