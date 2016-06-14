@@ -22,6 +22,76 @@
 
  2. 網頁上利用javascript以自己畫的圖作為背景，白色的部分是可以行走的，而非白色部分則都對應到障礙物，利用javascript可以檢查車子的所有方向是否有碰到障礙物，若有則將會無法移動，必須原路後退後轉向，與一般走迷宮不同的是我們的車子是可以任一角度旋轉的，並不局限於上下左右，也因此增加不少真側邊緣是否有碰到牆的難度。
 
+    迷宮圖片:
+    ![](https://github.com/brade31919/ee240500/blob/master/maze2.png)
+
+    javascript偵測邊緣演算法：
+
+    ```
+       function canMove2(new_x,new_y){
+        var p1x;
+        var p1y;
+        var p2x;
+        var p2y;
+        var p3x;
+        var p3y;
+        var p4x;
+        var p4y;
+        var ratio = 0.1;
+        var s=10000;
+        line1x = [];
+        line1y = [];
+        line2x = [];
+        line2y = [];
+        line3x = [];
+        line3y = [];
+        line4x = [];
+        line4y = [];
+        p1x = new_x+((car.width-s)*ratio/2)*Math.cos(Math.PI/180 * angle1);
+        p1y = new_y+((car.width-s)*ratio/2)*Math.sin(Math.PI/180 * angle1);
+        p2x = new_x+((car.height-s)*ratio/2)*Math.cos(Math.PI/180 * angle1);
+        p2y = new_y+((car.height-s)*ratio/2)*Math.sin(Math.PI/180 * angle1);
+        p3x = new_x-((car.width-s)*ratio/2)*Math.cos(Math.PI/180 * angle1);
+        p3y = new_y-((car.width-s)*ratio/2)*Math.sin(Math.PI/180 * angle1);
+        p4x = new_x-((car.height-s)*ratio/2)*Math.cos(Math.PI/180 * angle1);
+        p4y = new_y-((car.height-s)*ratio/2)*Math.sin(Math.PI/180 * angle1);
+        for(var i=0;i<=10;i+=1){
+            line1x[i] = 0.1*i*(p2x-p4x) +p4x+((car.width-s)*ratio/2)*Math.cos(Math.PI/180 * angle);
+            line1y[i] = 0.1*i*(p2y-p4y) +p4y+((car.width-s)*ratio/2)*Math.sin(Math.PI/180 * angle);
+            line2x[i] = 0.1*i*(p1x-p3x) +p3x+((car.height-s)*ratio/2)*Math.cos(Math.PI/180 * angle);
+            line2y[i] = 0.1*i*(p1y-p3y) +p3y+((car.height-s)*ratio/2)*Math.sin(Math.PI/180 * angle);
+            line3x[i] = line1x[i]-2*((car.width-s)*ratio/2)*Math.cos(Math.PI/180 * angle);
+            line3y[i] = line1y[i]-2*((car.width-s)*ratio/2)*Math.sin(Math.PI/180 * angle);
+            line4x[i] = line2x[i]-2*((car.height-s)*ratio/2)*Math.cos(Math.PI/180 * angle);
+            line4y[i] = line2y[i]-2*((car.height-s)*ratio/2)*Math.sin(Math.PI/180 * angle);
+        }
+        var move=1;
+        for(var i=0;i<=10;i+=1){
+            if((line1x[i]>=boundw)||(line2x[i]>=boundw)||(line3x[i]>=boundw)||(line4x[i]>=boundw)){
+                move = 0;
+            }
+            if((line1x[i]<0)||(line2x[i]<0)||(line3x[i]<0)||(line4x[i]<0)){
+                move = 0;
+            }
+            if((line1y[i]>=boundh)||(line2y[i]>=boundh)||(line3y[i]>=boundh)||(line4y[i]>=boundh)){
+                move = 0;
+            }
+            if((line1y[i]<0)||(line2y[i]<0)||(line3y[i]<0)||(line4y[i]<0)){
+                move =0;
+            }
+        }
+        if(move===1){
+            x = new_x;
+            y = new_y;
+        }
+
+
+    }
+```
+
+
+
  3. 板子上有已經寫好的c code會不斷接收三軸加速器的資料，並且不斷寫入txt檔中，而javascript則會讀取此檔案以產生對應的反應，由於讀檔、寫檔或網路傳書都會造成延遲、不同步，因此這部分操控上延遲相當嚴重。
 
+## **How to implement**
  
