@@ -169,7 +169,7 @@ int flash(float x,float the){
 ## **Demo Video**
 
   由於當天才錄的因此只有大概怎麼玩，解說較不詳盡，閃現功能最後才有做出來，前面應該是因為牆太後判定無法穿越：
-
+  https://youtu.be/b6HPRcfVf7w
   
 
 
